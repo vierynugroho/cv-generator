@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV Generator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<header class="bar">
+  <div class="grp">
+    <select id="pick" aria-label="Pilih CV"></select>
+    <button data-act="upload">Unggah CV</button>
+    <button data-act="new">Baru</button>
+    <button data-act="dup">Duplikat</button>
+    <button data-act="del">Hapus</button>
+  </div>
+  <div class="grp seg" role="group" aria-label="Template">
+    <button data-tpl="foto">Dengan foto</button>
+    <button data-tpl="ats">ATS</button>
+  </div>
+  <button data-act="translate" id="tr"></button>
+  <label class="grp size">Teks <input aria-label="Ukuran teks" type="range" id="scale" min="80" max="115" step="1"><output id="scaleOut"></output></label>
+  <span id="info" role="status"></span>
+  <div class="grp end">
+    <button data-act="undo" id="undo" disabled>Urungkan</button>
+    <button data-act="export">Cadangkan</button>
+    <button data-act="import">Pulihkan</button>
+    <button data-act="print" class="main">Simpan PDF</button>
+  </div>
+</header>
+<main>
+  <form id="form" autocomplete="off"></form>
+  <div id="view"><div id="pages"></div></div>
+</main>
+<div id="measure" aria-hidden="true"></div>
+<div id="toast" role="alert" hidden></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="cvFile" accept=".pdf,.docx,.txt,image/*" hidden>
+<input type="file" id="jsonFile" accept=".json,application/json" hidden>
+<script src="data.js"></script>
+<script src="vendor/qr.js"></script>
+<script src="import.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
