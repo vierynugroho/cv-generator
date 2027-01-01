@@ -24,7 +24,6 @@
 .foto .gap{padding-top:3mm}
 .foto .li{position:relative;padding:0 0 .5mm 4.5mm}
 .foto .li:before{content:"";position:absolute;left:0;top:.48em;width:1.5mm;height:1.5mm;border-radius:50%;background:#111}
-.foto .li.ln:after{content:"";position:absolute;left:.62mm;top:.6em;bottom:-.7em;width:.26mm;background:#111}
 .foto .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
 .foto .bot{display:flex;gap:8mm;align-items:flex-end}.foto .g{flex:1;columns:2;column-gap:7mm}
 .foto .sk{break-inside:avoid;padding-bottom:1.8mm}.foto .sk b{display:block}

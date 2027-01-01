@@ -120,7 +120,7 @@ function blocks(c){
     const ct=[['phone',esc(c.phone)],['mail',mail],['home',esc(c.location)],['link',li],['globe',web]].filter(x=>x[1]);
     if(ct.length)add(`<div class="ct">${ct.map(([i,t])=>`<span>${ic(i)}${t}</span>`).join('')}</div>`);
   }else add(`<h1>${esc(c.name)}</h1>${c.role?`<p class="role">${esc(c.role)}</p>`:''}<p>${[esc(c.location),esc(c.phone),mail].filter(Boolean).join(' | ')}</p><p>${[li,web].filter(Boolean).join(' | ')}</p>`);
-  const pt=(t,last)=>`<div class="li ${IN} ${last?'':'ln'}">${F?'':'<i>•</i>'}${t}</div>`;
+  const pt=t=>`<div class="li ${IN}">${F?'':'<i>•</i>'}${t}</div>`;
   const code=F&&c.qr.trim()&&qr(url(c.qr.trim())),qrBox=code?`<div class="qr"><div>${code}</div>${c.lang==='en'?'Scan for portfolio':'Pindai untuk portofolio'}</div>`:'';
   let qrDone=!qrBox;
   for(const k of c.order[c.template]){
@@ -129,10 +129,10 @@ function blocks(c){
     if(k==='summary'||k==='lang')add(`<p class="${IN} pre ${k==='summary'?'just':''}">${esc(v)}</p>`);
     else if(k==='jobs'||k==='research')v.forEach((j,i)=>{const b=lines(j.points);
       add(`<div class="${IN} ${i?'gap':''}"><div class="hd"><h3>${esc(j.title)}</h3><span class="d">${esc(j.date)}</span></div>${j.place?`<p class="co">${esc(j.place)}</p>`:''}</div>`,b.length>0);
-      b.forEach((x,n)=>add(pt(esc(x),n===b.length-1)))});
-    else if(k==='edu')v.forEach((x,i)=>add(F?pt(`<div class="hd"><b>${esc(x.title)}</b><span class="d">${esc(x.date)}</span></div><p class="co">${esc(x.place)}</p>`,i===v.length-1)
+      b.forEach(x=>add(pt(esc(x))))});
+    else if(k==='edu')v.forEach((x,i)=>add(F?pt(`<div class="hd"><b>${esc(x.title)}</b><span class="d">${esc(x.date)}</span></div><p class="co">${esc(x.place)}</p>`)
       :`<div class="hd"><p><b>${esc(x.title)}</b>${x.place?', '+esc(x.place):''}</p><span class="d">${esc(x.date)}</span></div>`));
-    else if(k==='certs'){if(F)for(let i=0;i<v.length;i+=2)add(`<div class="cols in">${v.slice(i,i+2).map(x=>`<div class="li">${esc(x)}</div>`).join('')}</div>`);else v.forEach(x=>add(pt(esc(x),true)))}
+    else if(k==='certs'){if(F)for(let i=0;i<v.length;i+=2)add(`<div class="cols in">${v.slice(i,i+2).map(x=>`<div class="li">${esc(x)}</div>`).join('')}</div>`);else v.forEach(x=>add(pt(esc(x))))}
     else if(F){add(`<div class="bot in"><div class="g">${v.map(x=>`<div class="sk"><b>${esc(x.cat)}</b><span>${esc(x.items)}</span></div>`).join('')}</div>${qrBox}</div>`);qrDone=true}
     else v.forEach(x=>add(`<p>${x.cat?`<b>${esc(x.cat)}:</b> `:''}${esc(x.items)}</p>`));
   }
